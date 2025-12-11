@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="navbar">
+    <nav style="display: flex;align-items: center;padding: 12px 20px;background-color: #5c95d4;box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <a th:href="@{/}" style="color: #fff;text-decoration: none;font-weight: bold;margin-right: 20px;">Home</a>
+        <a th:href="@{/books}" style="color: #fff;text-decoration: none;font-weight: bold;margin-right: 20px;">Books</a>
+        <a th:href="@{/magazines}" style="color: #fff;text-decoration: none;font-weight: bold;margin-right: 20px;">Magazines</a>
+        <a th:href="@{/discmags}" style="color: #fff;text-decoration: none;font-weight: bold;margin-right: 20px;">DiscMags</a>
+        <a th:href="@{/tickets}" style="color: #fff;text-decoration: none;font-weight: bold;margin-right: 20px;">Tickets</a>
+    </nav>
+</div>
+</body>
+</html>

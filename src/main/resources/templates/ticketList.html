@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tickets</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0;">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main style="padding:20px;">
+    <h1>Tickets</h1>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ticket : ${tickets}">
+            <td th:text="${ticket.id}">1</td>
+            <td th:text="${ticket.name}">Event</td>
+            <td th:text="${ticket.description}">Description</td>
+            <td th:text="${#numbers.formatDecimal(ticket.price, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

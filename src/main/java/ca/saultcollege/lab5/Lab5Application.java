@@ -46,6 +46,34 @@ public class Lab5Application implements CommandLineRunner  {
             bookRepo.save(book);
         }
 
+
+        BookEntity bookA = new BookEntity();
+        bookA.setTitle(faker.book().title());
+        bookA.setAuthor(faker.book().author());
+        bookA.setPrice(Double.parseDouble(faker.commerce().price(5, 50)));
+        bookA.setCopies(10);
+        bookA.setName(bookA.getTitle());
+        bookRepo.save(bookA);
+
+
+        BookEntity bookB = new BookEntity();
+        bookB.setTitle("Introduction to Spring Boot");
+        bookB.setAuthor("John Developer");
+        bookB.setPrice(29.99);
+        bookB.setCopies(5);
+        bookB.setName(bookB.getTitle());
+        bookRepo.save(bookB);
+
+        BookEntity bookC = new BookEntity();
+        bookC.setTitle("History");
+        bookC.setAuthor("John Bon");
+        bookC.setPrice(29.99);
+        bookC.setCopies(5);
+        bookC.setName(bookC.getTitle());
+        bookRepo.save(bookC);
+
+
+
         // --- Magazines ---
         for (int i = 0; i < 5; i++) {
             MagazineEntity mag = new MagazineEntity(
@@ -60,7 +88,7 @@ public class Lab5Application implements CommandLineRunner  {
         }
 
         // --- DiscMags ---
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 7; i++) {
             DiscMagEntity disc = new DiscMagEntity(
                     faker.bool().bool(),
                     faker.number().numberBetween(1, 50),
@@ -82,6 +110,11 @@ public class Lab5Application implements CommandLineRunner  {
             );
             ticketRepo.save(ticket);
         }
+
+        TicketEntity t1 = new TicketEntity("Concert Pass", "Live music show", 55.00);
+        TicketEntity t2 = new TicketEntity("Movie Night", "Evening cinema ticket", 14.99);
+        ticketRepo.save(t1);
+        ticketRepo.save(t2);
 
         System.out.println("Database seeded successfully!");
     }

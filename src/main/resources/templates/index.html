@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Library Home</title></head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0;">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main style="margin:18px;">
+    <h1 >Lab5 App</h1>
+    <p>Use the navigation bar to view Books, Magazines, DiscMags and Tickets.</p>
+    <ul>
+        <li style="margin-bottom:8px;"><a th:href="@{/books}" style="text-decoration:none; color:#007BFF; font-weight:bold;">Manage Books</a></li>
+        <li style="margin-bottom:8px;"><a th:href="@{/magazines}" style="text-decoration:none; color:#007BFF; font-weight:bold;">List Magazines</a></li>
+        <li style="margin-bottom:8px;"><a th:href="@{/discmags}" style="text-decoration:none; color:#007BFF; font-weight:bold;">List DiscMags</a></li>
+        <li style="margin-bottom:8px;"><a th:href="@{/tickets}" style="text-decoration:none; color:#007BFF; font-weight:bold;">List Tickets</a></li>
+    </ul>
+</main>
+</body>
+</html>
